@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oakland Tech Peace Club - Website Planning Brief</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxygen:wght@400;700&family=Sofia&display=swap">
+  <style>
+    :root {
+      --green: #1f6b4f;
+      --gold: #f2c14e;
+      --cream: #fffaf0;
+      --ink: #17342a;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Oxygen", sans-serif;
+      line-height: 1.6;
+    }
+
+    main {
+      width: min(1000px, calc(100% - 32px));
+      margin: 32px auto;
+    }
+
+    header,
+    section {
+      background: var(--white);
+      border: 1px solid #dfd7c4;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgb(23 52 42 / 8%);
+    }
+
+    h1,
+    h2 {
+      margin-top: 0;
+    }
+
+    h1 {
+      color: var(--green);
+      font-family: "Sofia", cursive;
+      font-size: clamp(2.25rem, 7vw, 4.5rem);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      border-bottom: 3px solid var(--gold);
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      margin: 0;
+    }
+
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .swatch {
+      width: 145px;
+      min-height: 105px;
+      border: 1px solid rgb(23 52 42 / 18%);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    .swatch-color {
+      height: 65px;
+    }
+
+    .swatch-label {
+      font-size: 0.85rem;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .inspiration-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .inspiration-card {
+      border: 1px solid #dfd7c4;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--cream);
+    }
+
+    .inspiration-card img {
+      display: block;
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+
+    .inspiration-card p {
+      padding: 14px;
+      margin: 0;
+    }
+
+    .playlist-form {
+      display: grid;
+      gap: 14px;
+      max-width: 620px;
+    }
+
+    .playlist-form label {
+      display: grid;
+      gap: 6px;
+      font-weight: 700;
+    }
+
+    .playlist-form input {
+      width: 100%;
+      border: 1px solid #8a9b91;
+      border-radius: 8px;
+      padding: 11px 12px;
+      color: var(--ink);
+      font: inherit;
+    }
+
+    .song-card {
+      padding: 16px;
+      border: 1px solid #dfd7c4;
+      border-radius: 12px;
+      background: var(--cream);
+    }
+
+    .song-card h3 {
+      margin: 0;
+    }
+
+    .song-card .playlist-form {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #dfd7c4;
+    }
+
+    .rating-select {
+      max-width: 220px;
+    }
+
+    .comment-list {
+      display: grid;
+      gap: 8px;
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .comment-list li {
+      padding: 10px 12px;
+      border-left: 3px solid var(--gold);
+      background: var(--white);
+      overflow-wrap: anywhere;
+    }
+
+    .comment-author {
+      display: block;
+      font-weight: 700;
+    }
+
+    .playlist-form input:focus {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .playlist-form select {
+      width: 100%;
+      border: 1px solid #8a9b91;
+      border-radius: 8px;
+      padding: 11px 12px;
+      color: var(--ink);
+      background: var(--white);
+      font: inherit;
+    }
+
+    .playlist-form button {
+      justify-self: start;
+      border: 0;
+      border-radius: 8px;
+      padding: 11px 18px;
+      background: var(--green);
+      color: var(--white);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .playlist-form button:hover {
+      background: var(--ink);
+    }
+
+    .playlist-note,
+    .playlist-status {
+      font-size: 0.95rem;
+    }
+
+    .playlist-status {
+      min-height: 1.5em;
+      margin: 10px 0;
+    }
+
+    .song-list {
+      display: grid;
+      gap: 10px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .song-list li {
+      padding: 12px 16px;
+      border: 1px solid #dfd7c4;
+      border-radius: 10px;
+      background: var(--cream);
+    }
+
+    .song-list a {
+      color: var(--green);
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .song-platform {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    strong {
+      color: var(--green);
+    }
+
+    @media (max-width: 700px) {
+      .inspiration-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Keeping The Peace</h1>
+      <p class="subtitle">Website planning brief for the Oakland Technical High School Peace Club</p>
+    </header>
+
+    <section>
+      <h2>Client</h2>
+      <p>
+        <strong>Oakland Tech Peace Club</strong>, represented by its club officers and student members.
+        The organizer of this club is Jaiden B, he is the one who made this website and is the one responsible for 
+        creating a welcoming community in the form of song.
+      </p>
+    </section>
+
+    <section>
+      <h2>Website Audience</h2>
+      <p>
+        The primary audience is Oakland Tech high school students who are curious about joining
+        this club in order to share their intrests of calming music in the community.
+        The secondary audience includes teachers, families, and other community members who also want to
+        share their comfort songs when either doing work, or blowing off some steam.
+      </p>
+    </section>
+
+    <section>
+      <h2>Purpose</h2>
+      <p>
+        This website will help gather people together to talk about their song preferences and why those songs are
+        comforting and peaceful to listen to whether that would be the lyrics being calm/relatable or just the overall vibe of the music
+        they pick. This website will surely help people get new friends to enjoy their playlists with.
+      </p>
+    </section>
+
+    <section>
+      <h2>Community Peace Playlist</h2>
+      <p>Share a song that helps you feel hopeful, calm, or connected. Add its title and a link from YouTube, Spotify, or Apple Music.</p>
+      <form class="playlist-form" id="song-form">
+        <label for="song-nickname">
+          Your nickname (don't use your full name)
+          <input id="song-nickname" name="nickname" type="text" maxlength="30" autocomplete="nickname" required>
+        </label>
+        <label for="song-title">
+          Song title
+          <input id="song-title" name="title" type="text" maxlength="100" required>
+        </label>
+        <label for="song-link">
+          Song link
+          <input id="song-link" name="url" type="url" maxlength="500"
+                 placeholder="https://open.spotify.com/track/..." required>
+        </label>
+        <button type="submit">Add to playlist</button>
+      </form>
+      <p class="playlist-note" id="playlist-note">
+        Songs and comments are shared through Supabase. New songs and comments appear after club approval. Use a nickname, not your real name or other personal information.
+      </p>
+      <p class="playlist-status" id="playlist-status" role="status" aria-live="polite"></p>
+      <ul class="song-list" id="song-list" aria-label="Community playlist"></ul>
+    </section>
+
+    <section>
+      <h2>Overall Vibe and Tone</h2>
+      <p>
+        <strong>Welcoming, hopeful, and community-focused.</strong> The page should feel friendly and
+        energetic rather than formal or political. This website will surely help you better with showing your
+        upbeat mood. Actions do speak louder than words. For example, I'm gonna be myself instead of professional and knowing what I'm
+        doing all the time and instead show a bunch of random inspiring images I found that I decided to add to this website.
+      </p>
+    </section>
+
+    <section>
+      <h2>Inspiration Pictures</h2>
+      <div class="inspiration-grid">
+        <article class="inspiration-card">
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+               alt="A diverse group of friends spending time together outdoors">
+        </article>
+
+        <article class="inspiration-card">
+          <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+               alt="Students walking together on a school campus">
+        </article>
+
+        <article class="inspiration-card">
+          <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+               alt="Young people gathered together for a group activity">
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Color Scheme</h2>
+      <div class="swatches" aria-label="Selected website colors">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#1f6b4f"></div>
+          <div class="swatch-label">Forest Green<br>#1F6B4F</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#f2c14e"></div>
+          <div class="swatch-label">Warm Gold<br>#F2C14E</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#fffaf0"></div>
+          <div class="swatch-label">Soft Cream<br>#FFFAF0</div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#17342a"></div>
+          <div class="swatch-label" style="color:#17342a">Deep Ink<br>#17342A</div>
+        </div>
+      </div>
+      <p>
+        Forest green communicates peace and growth, while warm gold adds optimism. Soft cream keeps
+        large background areas gentle and readable, and deep ink provides strong contrast for body text.
+      </p>
+    </section>
+
+    <section>
+      <h2>Font Choices</h2>
+      <p>
+        <strong>Main title font:</strong> Sofia. It has a warm, hand-drawn style that makes the heading
+        feel personal and friendly.
+      </p>
+      <p>
+        <strong>Main body font:</strong> Oxygen. It is clean and easy to read while keeping the page
+        modern and approachable for a high school audience.
+      </p>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://aqrixzohmillbmqcraki.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_sB7vdWexNDNzy9QF58ITcA_Jblfpc-h";
+    const form = document.getElementById("song-form");
+    const nicknameInput = document.getElementById("song-nickname");
+    const titleInput = document.getElementById("song-title");
+    const urlInput = document.getElementById("song-link");
+    const songList = document.getElementById("song-list");
+    const statusMessage = document.getElementById("playlist-status");
+    const hasSupabaseConfig = SUPABASE_URL.startsWith("https://")
+      && !SUPABASE_URL.includes("YOUR_")
+      && !SUPABASE_ANON_KEY.includes("YOUR_");
+    const database = hasSupabaseConfig && window.supabase
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    function getPlatform(url) {
+      const host = url.hostname.toLowerCase();
+      const isDomain = (domain) => host === domain || host.endsWith("." + domain);
+
+      if (isDomain("youtube.com") || host === "youtu.be") {
+        return "YouTube";
+      }
+      if (isDomain("spotify.com") || isDomain("spotify.link")) {
+        return "Spotify";
+      }
+      if (host === "music.apple.com" || host === "itunes.apple.com") {
+        return "Apple Music";
+      }
+      return null;
+    }
+
+    function getSongDetails(urlValue) {
+      try {
+        const url = new URL(urlValue);
+        const platform = getPlatform(url);
+        if (url.protocol !== "https:" || url.username || url.password || url.port || !platform) {
+          return null;
+        }
+        return { url: url.href, platform: platform };
+      } catch {
+        return null;
+      }
+    }
+
+    function createElement(tag, className, text) {
+      const element = document.createElement(tag);
+      if (className) {
+        element.className = className;
+      }
+      if (text !== undefined) {
+        element.textContent = text;
+      }
+      return element;
+    }
+
+    async function ensureAnonymousSession() {
+      const { data: { session }, error: sessionError } = await database.auth.getSession();
+      if (sessionError) {
+        throw sessionError;
+      }
+      if (session) {
+        return;
+      }
+
+      const { error } = await database.auth.signInAnonymously();
+      if (error) {
+        throw error;
+      }
+    }
+
+    function renderComments(list, comments) {
+      list.replaceChildren();
+      if (comments.length === 0) {
+        list.appendChild(createElement("li", "", "No approved comments yet."));
+        return;
+      }
+
+      comments.forEach((comment) => {
+        const item = createElement("li");
+        item.append(
+          createElement("span", "comment-author", comment.nickname),
+          createElement("span", "", comment.body)
+        );
+        list.appendChild(item);
+      });
+    }
+
+    function makeCommentForm(songId, refresh) {
+      const commentForm = createElement("form", "playlist-form");
+      const nicknameLabel = createElement("label", "", "Your nickname (don't use your full name)");
+      const nicknameField = document.createElement("input");
+      nicknameField.type = "text";
+      nicknameField.maxLength = 30;
+      nicknameField.autocomplete = "nickname";
+      nicknameField.required = true;
+      nicknameLabel.appendChild(nicknameField);
+
+      const commentLabel = createElement("label", "", "Your comment about the song");
+      const commentField = document.createElement("input");
+      commentField.type = "text";
+      commentField.maxLength = 500;
+      commentField.required = true;
+      commentLabel.appendChild(commentField);
+
+      const submit = createElement("button", "", "Post comment");
+      submit.type = "submit";
+      const message = createElement("p", "playlist-status");
+      message.setAttribute("role", "status");
+      commentForm.append(nicknameLabel, commentLabel, submit, message);
+
+      commentForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const nickname = nicknameField.value.trim();
+        const body = commentField.value.trim();
+        if (!nickname || !body) {
+          message.textContent = "Enter a nickname and comment.";
+          return;
+        }
+
+        submit.disabled = true;
+        message.textContent = "Submitting for club approval...";
+        try {
+          await ensureAnonymousSession();
+          const { error } = await database.from("comments").insert({
+            song_id: songId,
+            nickname: nickname,
+            body: body
+          });
+          if (error) {
+            throw error;
+          }
+          commentForm.reset();
+          message.textContent = "Thanks! Your comment will appear after club approval.";
+          await refresh();
+        } catch (error) {
+          console.error("Could not submit comment:", error);
+          message.textContent = "Couldn't submit your comment. Please try again later.";
+        } finally {
+          submit.disabled = false;
+        }
+      });
+      return commentForm;
+    }
+
+    function makeRatingForm(songId, refresh) {
+      const ratingForm = createElement("form", "playlist-form");
+      const label = createElement("label", "", "Rate this song");
+      const select = document.createElement("select");
+      select.className = "rating-select";
+      select.required = true;
+      select.setAttribute("aria-label", "Rate this song from 1 to 5");
+      [
+        ["", "Choose a rating"],
+        ["1", "1 - Not for me"],
+        ["2", "2 - A little calming"],
+        ["3", "3 - Somewhat calming"],
+        ["4", "4 - Very calming"],
+        ["5", "5 - My peaceful favorite"]
+      ].forEach(([value, text]) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = text;
+        select.appendChild(option);
+      });
+      label.appendChild(select);
+
+      const submit = createElement("button", "", "Submit rating");
+      submit.type = "submit";
+      const message = createElement("p", "playlist-status");
+      message.setAttribute("role", "status");
+      ratingForm.append(label, submit, message);
+
+      ratingForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const rating = Number(select.value);
+        if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+          message.textContent = "Choose a rating from 1 to 5.";
+          return;
+        }
+
+        submit.disabled = true;
+        try {
+          await ensureAnonymousSession();
+          const { error } = await database.from("ratings").insert({
+            song_id: songId,
+            rating: rating
+          });
+          if (error) {
+            throw error;
+          }
+          message.textContent = "Thanks for rating this song!";
+          await refresh();
+        } catch (error) {
+          console.error("Could not submit rating:", error);
+          message.textContent = error.code === "23505"
+            ? "You have already rated this song from this browser."
+            : "Couldn't submit your rating. Please try again later.";
+        } finally {
+          submit.disabled = false;
+        }
+      });
+      return ratingForm;
+    }
+
+    async function loadSongs() {
+      const { data: songs, error } = await database
+        .from("songs")
+        .select("id, nickname, title, url, created_at")
+        .eq("status", "approved")
+        .order("created_at", { ascending: false });
+      if (error) {
+        throw error;
+      }
+
+      const songIds = songs.map((song) => song.id);
+      let ratings = [];
+      let comments = [];
+      if (songIds.length > 0) {
+        const [ratingResponse, commentResponse] = await Promise.all([
+          database.from("song_rating_summary").select("song_id, average_rating, rating_count").in("song_id", songIds),
+          database.from("comments").select("song_id, nickname, body, created_at")
+            .eq("status", "approved").in("song_id", songIds).order("created_at", { ascending: true })
+        ]);
+        if (ratingResponse.error) {
+          throw ratingResponse.error;
+        }
+        if (commentResponse.error) {
+          throw commentResponse.error;
+        }
+        ratings = ratingResponse.data;
+        comments = commentResponse.data;
+      }
+
+      const ratingsBySong = new Map(ratings.map((rating) => [rating.song_id, rating]));
+      const commentsBySong = new Map();
+      comments.forEach((comment) => {
+        const current = commentsBySong.get(comment.song_id) || [];
+        current.push(comment);
+        commentsBySong.set(comment.song_id, current);
+      });
+
+      songList.replaceChildren();
+      if (songs.length === 0) {
+        songList.appendChild(createElement("li", "", "No approved songs yet. Be the first to share one!"));
+        return;
+      }
+
+      songs.forEach((song) => {
+        const item = createElement("li", "song-card");
+        const title = createElement("h3");
+        const link = document.createElement("a");
+        const platform = getSongDetails(song.url);
+        const summary = ratingsBySong.get(song.id);
+        const commentList = createElement("ul", "comment-list");
+
+        link.href = song.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = song.title;
+        title.appendChild(link);
+        item.append(
+          title,
+          createElement("span", "song-platform", `Shared by ${song.nickname} · ${platform ? platform.platform : "Music service"}`),
+          createElement("p", "", summary && Number(summary.rating_count) > 0
+            ? `Average rating: ${Number(summary.average_rating).toFixed(1)} / 5 (${summary.rating_count} ratings)`
+            : "No ratings yet.")
+        );
+        item.appendChild(makeRatingForm(song.id, loadSongs));
+        renderComments(commentList, commentsBySong.get(song.id) || []);
+        item.append(commentList, makeCommentForm(song.id, loadSongs));
+        songList.appendChild(item);
+      });
+    }
+
+    if (!database) {
+      statusMessage.textContent = "Setup needed: add the Supabase project URL and public anon key in this file, then run supabase-setup.sql in the project's SQL Editor. Enable anonymous sign-ins in Supabase Auth.";
+      form.querySelector("button").disabled = true;
+      songList.replaceChildren(createElement("li", "", "Connect Supabase to load the shared playlist."));
+    } else {
+      loadSongs().catch((error) => {
+        console.error("Could not load the shared playlist:", error);
+        statusMessage.textContent = "Couldn't load the shared playlist. Check the Supabase setup and try again.";
+        songList.replaceChildren(createElement("li", "", "Playlist unavailable."));
+      });
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const nickname = nicknameInput.value.trim();
+      const title = titleInput.value.trim();
+      const song = getSongDetails(urlInput.value.trim());
+
+      if (!nickname || !title) {
+        statusMessage.textContent = "Enter a nickname and song title.";
+        return;
+      }
+      if (!song) {
+        statusMessage.textContent = "Enter a secure song link from YouTube, Spotify, or Apple Music.";
+        urlInput.focus();
+        return;
+      }
+      if (!database) {
+        statusMessage.textContent = "Playlist sharing isn't configured yet.";
+        return;
+      }
+
+      const submit = form.querySelector("button");
+      submit.disabled = true;
+      statusMessage.textContent = "Submitting your song for club approval...";
+      try {
+        await ensureAnonymousSession();
+        const { error } = await database.from("songs").insert({
+          nickname: nickname,
+          title: title,
+          url: song.url
+        });
+        if (error) {
+          throw error;
+        }
+        form.reset();
+        statusMessage.textContent = "Thanks! Your song will appear after club approval.";
+      } catch (error) {
+        console.error("Could not submit song:", error);
+        statusMessage.textContent = "Couldn't submit your song. Please try again later.";
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
